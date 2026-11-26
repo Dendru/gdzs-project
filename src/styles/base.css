@@ -1,7 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap");
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+}
 
 body {
-  font-family: Inter, Roboto, Oxygen, Fira Sans, Helvetica Neue, sans-serif;
+  margin: 0;
+  font-family: "Inter", "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 16px;
@@ -9,12 +18,33 @@ body {
   background: #98bfe7;
 }
 
+button,
+input {
+  font-family: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
 .scroll-menu {
   display: flex;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 .btn {
+  display: inline-block;
   color: #17265c;
   position: relative;
   place-content: center;
@@ -25,25 +55,28 @@ body {
   border: 1px solid #17265c;
   text-decoration: none;
   text-transform: uppercase;
-  margin-right: 15px;
-  padding: 0.5rem 1.5rem;
   margin: 0.5rem;
+  padding: 0.5rem 1.5rem;
   white-space: nowrap;
   font-weight: 700;
   outline: none;
   background: #c1d9f1;
-  transition: all 0.4s;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
 }
 
 .btn:hover {
-  cursor: pointer;
-  opacity: 0.7;
   background-color: #458cd4;
 }
 
 .btn:active {
   box-shadow: inset 1.5px 1.5px 1.5px rgb(24, 63, 104);
   background-color: #2b72bb;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #0b3d91;
+  outline-offset: 3px;
 }
 
 .btn.selected {
@@ -54,6 +87,7 @@ body {
 .container {
   margin: 0 auto;
   max-width: 1000px;
+  padding: 0 12px;
 }
 
 .pt-1 {
@@ -69,21 +103,59 @@ body {
   text-align: center;
 }
 
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  margin: 6px 0 0;
+  color: #334b72;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 4px 4px 16px;
+  color: #294766;
+  font-size: 12px;
+}
+
 .btn.intro {
   background-color: #c4a6f5;
   color: #17265c;
   padding: 1rem 2rem;
-  font-weight: 700;
   font-size: 16px;
 }
+
+.btn.small {
+  padding: 0.35rem 0.9rem;
+  font-size: 12px;
+}
+
 @media (max-width: 400px) {
   h3 {
     font-size: 16px;
     line-height: 1.4;
   }
+
   p {
     font-size: 14px;
   }
+
   h2 {
     font-size: 22px;
   }

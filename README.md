@@ -1,29 +1,74 @@
-# gdzs-project
+# Пожарная шпаргалка — 60 ПЧ
 
-## Project setup
+Справочное приложение для личного состава: караулы, обязанности, документы,
+проверка №1, приём дежурства и калькулятор ГДЗС.
+
+## Стек
+
+- Vue 3 + TypeScript
+- Vite (сборка и dev-сервер)
+- Vue Router (hash-режим — для надёжной работы на GitHub Pages)
+- Vitest (юнит-тесты)
+- ESLint (плоский конфиг)
+- Собственная CSS-система без UI-библиотек
+
+## Команды
+
+```bash
+npm install       # установка зависимостей
+npm run dev       # dev-сервер (http://localhost:5173)
+npm run build     # проверка типов + production-сборка в dist/
+npm run preview   # локальный просмотр production-сборки
+npm run lint      # ESLint с автоисправлением
+npm run lint:check # ESLint без изменений
+npm run typecheck # проверка типов (vue-tsc)
+npm run test      # Vitest в watch-режиме
+npm run test:run  # Vitest один раз
+npm run deploy    # публикация dist/ на GitHub Pages (gh-pages)
+```
+
+## Маршруты
+
+Приложение использует hash-навигацию, поэтому все разделы доступны по адресам
+вида `/#/duties`, `/#/calculator` и т. д.
+
+- `/` — главная, текущий караул и обратный отсчёт
+- `/#/hydrants` — карта гидрантов
+- `/#/duties` — обязанности
+- `/#/documents` — уставы и документы
+- `/#/checklist` — проверка №1
+- `/#/calculator` — калькулятор ГДЗС
+- `/#/acceptance` — приём дежурства
+
+## График караулов
+
+- Всего 4 караула, смена ежедневно в **09:15** по местному времени.
+- Контрольная точка: **22.11.2026** весь день дежурит 1-й караул.
+- С **23.11.2026 09:15** заступает 2-й, далее 3-й → 4-й → 1-й → 2-й и так далее.
+- Исторический график до 22.11.2026 не используется: для более ранних дат
+  приложение показывает 1-й караул.
+
+Логика вынесена в `src/features/shift/shift.ts` и покрыта тестами
+(`shift.test.ts`), включая переходы через конец года и 29 февраля.
+
+## Структура
 
 ```
-npm install
+src/
+  App.vue                  — каркас: шапка, навигация, подвал
+  main.ts                  — точка входа
+  router/index.ts          — маршруты и заголовки страниц
+  styles/base.css          — базовые стили и утилиты
+  composables/             — общие composables
+  features/
+    shift/                 — расчёт караула и общий таймер
+    calculator/            — чистая логика расчёта ГДЗС + тесты
+    home/ documents/ duties/ checklist/ acceptance/ hydrants/
+  views/NotFoundView.vue   — страница 404
 ```
 
-### Compiles and hot-reloads for development
+## Статус
 
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-
-```
-npm run build
-```
-
-### Lints and fixes files
-
-```
-npm run lint
-```
-
-### Customize configuration
-
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Этап 2 завершён: новый toolchain, разделение данных и представлений,
+исправленный график смен, тесты, проверка сборки. Следующий шаг — редизайн
+интерфейса.
