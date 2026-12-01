@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Segoe UI", "Roboto", "Inter", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Colour */
+  --color-bg: #f2f4f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f9fb;
+  --color-surface-strong: #edf1f5;
+  --color-ink: #172433;
+  --color-ink-soft: #344458;
+  --color-ink-muted: #5b6a7b;
+  --color-border: #dde4eb;
+  --color-border-strong: #c6d1dc;
+
+  --color-primary: #17324d;
+  --color-primary-hover: #0d2439;
+  --color-primary-soft: #e8eef5;
+
+  --color-accent: #c0392b;
+  --color-accent-hover: #a52d21;
+  --color-accent-soft: #fbeceb;
+
+  --color-amber: #a16207;
+  --color-success: #18744a;
+  --color-focus: #2563eb;
+
+  /* Section tones */
+  --tone-blue-bg: #e8f0fb;
+  --tone-blue-fg: #1d4f91;
+  --tone-red-bg: #fbeceb;
+  --tone-red-fg: #a52d21;
+  --tone-amber-bg: #fcf1dc;
+  --tone-amber-fg: #8a5200;
+  --tone-green-bg: #e7f4ed;
+  --tone-green-fg: #14653f;
+  --tone-violet-bg: #f0eafb;
+  --tone-violet-fg: #5b3aa6;
+  --tone-teal-bg: #e4f4f3;
+  --tone-teal-fg: #0d6661;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(18, 35, 52, 0.06),
+    0 1px 3px rgba(18, 35, 52, 0.05);
+  --shadow-md: 0 8px 24px rgba(18, 35, 52, 0.08);
+  --shadow-lg: 0 20px 48px rgba(18, 35, 52, 0.14);
+
+  /* Layout */
+  --content-max: 1040px;
+  --shell-max: 1320px;
+  --sidebar-width: 268px;
+  --bottom-nav-height: 68px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+}
