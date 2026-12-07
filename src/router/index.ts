@@ -33,7 +33,7 @@ const router = createRouter({
       path: '/documents',
       name: 'documents',
       component: DocumentsView,
-      meta: { title: 'Уставы' }
+      meta: { title: 'Документы' }
     },
     {
       path: '/checklist',

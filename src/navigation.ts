@@ -35,8 +35,8 @@ export const navItems: NavItem[] = [
   },
   {
     to: '/documents',
-    label: 'Уставы',
-    description: 'Документы и нормативные акты',
+    label: 'Документы',
+    description: 'Уставы, приказы и нормативные акты',
     icon: 'documents',
     tone: 'violet'
   },
